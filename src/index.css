@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Islamic Theme - Deep Green & Gold */
+    --background: 48 30% 97%;
+    --foreground: 150 50% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 50% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 50% 15%;
+
+    /* Deep Green Primary */
+    --primary: 150 70% 20%;
+    --primary-foreground: 48 100% 98%;
+    --primary-glow: 150 60% 35%;
+
+    /* Gold/Beige Secondary */
+    --secondary: 43 74% 66%;
+    --secondary-foreground: 150 70% 20%;
+
+    --muted: 48 30% 92%;
+    --muted-foreground: 150 20% 45%;
+
+    /* Gold Accent */
+    --accent: 43 74% 66%;
+    --accent-foreground: 150 70% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 48 100% 98%;
+
+    --border: 48 20% 88%;
+    --input: 48 20% 88%;
+    --ring: 150 70% 20%;
+
+    --radius: 0.75rem;
+
+    /* Islamic Design Tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(150 70% 20%), hsl(150 60% 35%));
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 66%), hsl(43 90% 75%));
+    --gradient-overlay: linear-gradient(180deg, hsl(150 70% 20% / 0.8), hsl(150 70% 20% / 0.95));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 6px -1px hsl(150 70% 20% / 0.1), 0 2px 4px -1px hsl(150 70% 20% / 0.06);
+    --shadow-gold: 0 10px 30px -10px hsl(43 74% 66% / 0.4);
+    --shadow-elegant: 0 20px 50px -12px hsl(150 70% 20% / 0.25);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 150 50% 8%;
+    --foreground: 48 100% 98%;
+
+    --card: 150 45% 10%;
+    --card-foreground: 48 100% 98%;
+
+    --popover: 150 45% 10%;
+    --popover-foreground: 48 100% 98%;
+
+    --primary: 150 60% 35%;
+    --primary-foreground: 48 100% 98%;
+
+    --secondary: 43 60% 50%;
+    --secondary-foreground: 150 50% 8%;
+
+    --muted: 150 30% 15%;
+    --muted-foreground: 48 20% 70%;
+
+    --accent: 43 60% 50%;
+    --accent-foreground: 150 50% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 48 100% 98%;
+
+    --border: 150 30% 18%;
+    --input: 150 30% 18%;
+    --ring: 150 60% 35%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    direction: rtl;
+  }
+
+  /* Arabic Typography */
+  .font-arabic {
+    font-family: 'Amiri', serif;
+  }
+
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Scroll Animations */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.4s ease-out forwards;
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .hover-glow:hover {
+    box-shadow: var(--shadow-gold);
+  }
+
+  /* Islamic Pattern Background */
+  .pattern-bg {
+    background-image: 
+      repeating-linear-gradient(45deg, transparent, transparent 35px, hsl(150 70% 20% / 0.03) 35px, hsl(150 70% 20% / 0.03) 70px),
+      repeating-linear-gradient(-45deg, transparent, transparent 35px, hsl(43 74% 66% / 0.03) 35px, hsl(43 74% 66% / 0.03) 70px);
+  }
+}
