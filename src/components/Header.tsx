@@ -1,6 +1,16 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Menu, X, ChevronDown, Globe } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ChevronDown,
+  Globe,
+  User,
+  GraduationCap,
+  BookOpen,
+  Users,
+  Shield,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -38,30 +48,41 @@ const Header = () => {
   ];
 
   const loginTypes = [
-    { key: 'admin', icon: '👔' },
-    { key: 'teacher', icon: '👨‍🏫' },
-    { key: 'student', icon: '📚' },
-    { key: 'parent', icon: '👪' },
+    { key: 'admin', icon: Shield },
+    { key: 'teacher', icon: User },
+    { key: 'student', icon: GraduationCap },
+    { key: 'parent', icon: Users },
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border shadow-soft">
+    <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur border-b border-border shadow-soft">
       <div className="container mx-auto px-4">
         <div className="flex h-20 items-center justify-between">
-          {/* Logo */}
+
+          {/* LOGO */}
           <div className="flex items-center gap-3">
-            <div className="text-primary text-3xl">🕌</div>
+            <img
+              src="/src/assets/ihyaa.jpeg"
+              alt="School Logo"
+              className="h-12 w-12 object-contain rounded-full"
+            />
+
             <div className={`${currentLang === 'ar' ? 'font-arabic' : ''}`}>
               <h1 className="text-lg md:text-xl font-bold text-primary leading-tight">
-                {currentLang === 'ar' ? 'معهد سيدي تواتي' : 'Institut Sidi Touati'}
+                {currentLang === 'ar'
+                  ? 'معهد سيدي تواتي'
+                  : 'Institut Sidi Touati'}
               </h1>
+
               <p className="text-xs text-muted-foreground">
-                {currentLang === 'ar' ? 'تعليم القرآن والعلوم الشرعية' : 'Enseignement Coranique'}
+                {currentLang === 'ar'
+                  ? 'تعليم القرآن والعلوم الشرعية'
+                  : 'Enseignement Coranique'}
               </p>
             </div>
           </div>
 
-          {/* Desktop Navigation */}
+          {/* DESKTOP NAV */}
           <nav className="hidden lg:flex items-center gap-6">
             {navLinks.map((link) => (
               <button
@@ -76,16 +97,20 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* Actions */}
+          {/* ACTIONS */}
           <div className="flex items-center gap-3">
-            {/* Language Selector */}
+
+            {/* LANGUAGE */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" className="gap-2">
                   <Globe className="h-4 w-4" />
-                  <span className="hidden sm:inline">{currentLang.toUpperCase()}</span>
+                  <span className="hidden sm:inline">
+                    {currentLang.toUpperCase()}
+                  </span>
                 </Button>
               </DropdownMenuTrigger>
+
               <DropdownMenuContent align="end" className="bg-card">
                 <DropdownMenuItem onClick={() => changeLanguage('ar')}>
                   <span className="font-arabic">العربية</span>
@@ -99,46 +124,54 @@ const Header = () => {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* Login Dropdown */}
+            {/* LOGIN */}
             <DropdownMenu open={isLoginOpen} onOpenChange={setIsLoginOpen}>
               <DropdownMenuTrigger asChild>
                 <Button className="bg-gradient-primary gap-2">
-                  <span className={currentLang === 'ar' ? 'font-arabic' : ''}>{t('login')}</span>
+                  <span className={currentLang === 'ar' ? 'font-arabic' : ''}>
+                    {t('login')}
+                  </span>
                   <ChevronDown className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
+
               <DropdownMenuContent align="end" className="w-48 bg-card">
-                {loginTypes.map((type) => (
-                  <DropdownMenuItem
-                    key={type.key}
-                    className="cursor-pointer"
-                    onClick={() => {
-                      // Handle login type selection
-                      console.log(`Login as ${type.key}`);
-                    }}
-                  >
-                    <span className="mr-2">{type.icon}</span>
-                    <span className={currentLang === 'ar' ? 'font-arabic' : ''}>
-                      {t(type.key)}
-                    </span>
-                  </DropdownMenuItem>
-                ))}
+                {loginTypes.map((type) => {
+                  const Icon = type.icon;
+                  return (
+                    <DropdownMenuItem
+                      key={type.key}
+                      className="cursor-pointer flex items-center gap-2"
+                      onClick={() => console.log(`Login as ${type.key}`)}
+                    >
+                      <Icon className="h-4 w-4" />
+                      <span className={currentLang === 'ar' ? 'font-arabic' : ''}>
+                        {t(type.key)}
+                      </span>
+                    </DropdownMenuItem>
+                  );
+                })}
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* Mobile Menu Button */}
+            {/* MOBILE MENU */}
             <Button
               variant="outline"
               size="icon"
               className="lg:hidden"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
-              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {isMenuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
             </Button>
+
           </div>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* MOBILE NAV */}
         {isMenuOpen && (
           <nav className="lg:hidden py-4 border-t border-border">
             <div className="flex flex-col gap-2">
